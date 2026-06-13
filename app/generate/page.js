@@ -14,6 +14,7 @@ const Generate = () => {
 
     const [handle, sethandle] = useState(searchParams.get("handle"))
     const [pic, setpic] = useState("")
+    const [desc, setdesc] = useState("")
 
     const addLink = () => {
         setLinks(links.concat([{ link: "", linktext: "" }]))
@@ -40,9 +41,9 @@ const Generate = () => {
 
         const raw = JSON.stringify({
             "links": links,
-
             "handle": handle,
-            "pic": pic
+            "pic": pic,
+            "desc":desc
         });
 
 
@@ -66,6 +67,7 @@ const Generate = () => {
 
             setpic("")
             sethandle("")
+            setdesc("")
             setErr(false)
             toast.success(result.message)
         }
@@ -85,7 +87,7 @@ const Generate = () => {
                         <h2 className='font-semibold text-2xl'>Step 1: Claim your handle</h2>
                         <div className="mx-4">
 
-                            <input onChange={(e) => { sethandle(e.target.value) }} value={handle} className='p-2 focus:outline-green-500 rounded-full bg-white w-full' type="text" placeholder='Choose a handle' />
+                            <input onChange={(e) => { sethandle(e.target.value) }} value={handle||""} className='p-2 focus:outline-green-500 rounded-full bg-white w-full' type="text" placeholder='Choose a handle' />
                             {err && <div className='text-red-600'> Handle already taken!! Choose unique handle </div>}
                         </div>
                     </div>
@@ -107,9 +109,10 @@ const Generate = () => {
                     </div>
                     <div className="item flex flex-col gap-3">
 
-                        <h2 className='font-semibold text-2xl'>Step 3: Add picture and finalize</h2>
+                        <h2 className='font-semibold text-2xl'>Step 3: Add Picture and Description</h2>
                         <div className="mx-4 flex flex-col gap-3">
                             <input onChange={(e) => { setpic(e.target.value) }} value={pic || ""} className='p-2 focus:outline-green-500 rounded-full bg-white w-full' type="text" placeholder='Enter link to your picture' />
+                            <input onChange={(e) => { setdesc(e.target.value) }} value={desc || ""} className='p-2 focus:outline-green-500 rounded-full bg-white w-full' type="text" placeholder='Enter description' />
                             <button disabled={pic == "" || handle == "" || links[0].linktext == ""} onClick={() => { submitLinks() }} className=' disabled:bg-slate-700 p-2 mx-2 bg-black text-white font-bold rounded-xl  '>Create your BitTree</button>
                         </div>
                     </div>

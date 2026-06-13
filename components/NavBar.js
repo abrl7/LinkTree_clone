@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 const NavBar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
+    const pathname=usePathname()
+    const showNavbar=["/","generate"].includes(pathname)
     return (
         <>
             
-
+{showNavbar&&
             <nav className="w-[90vw] fixed top-10 right-[5vw] bg-white border-b border-gray-200 mx-auto rounded-full p-3">
                 <div className="max-w-6xl mx-auto  px-2 sm:px-3 lg:px-4">
                     <div className="flex items-center justify-between h-16">
@@ -43,13 +46,13 @@ const NavBar = () => {
                             <Link
                                 href="/login"
                                 className="text-sm font-medium text-gray-700 bg-[#eef0ec] p-4 rounded-xl hover:text-gray-900 transition-colors"
-                            >
+                                >
                                 Log in
                             </Link>
                             <Link
                                 href="/register"
                                 className="text-sm font-semibold bg-black text-white px-4 py-4 rounded-full hover:bg-gray-800 transition-colors"
-                            >
+                                >
                                Sign up free
                             </Link>
                         </div>
@@ -60,7 +63,7 @@ const NavBar = () => {
                             onClick={() => setMenuOpen((prev) => !prev)}
                             aria-label={menuOpen ? "Close menu" : "Open menu"}
                             aria-expanded={menuOpen}
-                        >
+                            >
                             {menuOpen ? (
                                 // X icon
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -96,12 +99,13 @@ const NavBar = () => {
                             href="/register"
                             className="text-sm font-semibold bg-black text-white px-4 py-2 rounded-full text-center hover:bg-gray-800 transition-colors"
                             onClick={() => setMenuOpen(false)}
-                        >
+                            >
                             Sign up free
                         </Link>
                     </div>
                 )}
             </nav>
+    }
         </>
     )
 }
